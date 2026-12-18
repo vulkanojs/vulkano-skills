@@ -1,6 +1,6 @@
 ---
 name: vulkano-frontend-css
-description: Use when styling a component/view in this Vulkano framework project's frontend/ — CSS Grid recommended default (no Flexbox unless PROJECT.md overrides it), the Foundation-style responsive grid system (`.row`/`.column`, unless PROJECT.md defines another), and BEM class naming.
+description: Use when styling a component/view in this Vulkano framework project's frontend/ — CSS Grid layout (no Flexbox unless PROJECT.md overrides it), the Foundation-style responsive grid system (`.row`/`.column`, unless PROJECT.md defines another), and BEM class naming.
 ---
 
 # Frontend CSS
@@ -17,9 +17,9 @@ Every component/view ships its own `_index.scss` (see vulkano-frontend-component
 
 Not for the component's `.vue`/`.js` file split or folder placement — see vulkano-frontend-component. Not for a pre-built UI-library component's own internal styles (`components/ui/`) — see vulkano-frontend-component § "Installed UI library is not optional".
 
-## Layout — CSS Grid recommended, no Flexbox
+## Layout — CSS Grid, no Flexbox
 
-Default: `display: grid` everywhere in `_index.scss`, never Flexbox. This is a recommendation, not framework-enforced — the layout system is a project decision like the UI kit. Check `PROJECT.md` first: if the user explicitly picked Flexbox (or a mix) for this project, follow that instead and don't "fix" it back to Grid. No override documented → CSS Grid is the answer, don't ask again.
+Default: `display: grid` everywhere in `_index.scss`, never Flexbox — enforced by `test/conventions.test.js`. The layout system is a project decision like the UI kit: check `PROJECT.md` first. If the user picked Flexbox (or a mix), follow that, don't "fix" it back to Grid, and remove the Flexbox case from `test/conventions.test.js`. No override documented → CSS Grid, don't ask again.
 
 ## Responsive grid system — `frontend/<entrypoint>/scss/_grid.scss`
 

@@ -14,7 +14,7 @@ description: Use when creating or editing a Vue component or view in this Vulkan
 - New view/component needed under `frontend/<entrypoint>/views/` or `frontend/<entrypoint>/components/`
 - Deciding `views/` vs `components/` placement, or file/folder naming
 - Picking/checking the installed UI library for a new input/dialog/confirm
-- MANDATORY before writing any delete/confirm action or `window.confirm`/`window.alert`/`window.prompt` call, even outside a form
+- Writing any delete/confirm action or user message, even outside a form (never `window.confirm`/`alert`/`prompt` — see below)
 
 Not for form validation UI — see vulkano-frontend-form. Not for route/auth-guard wiring — see vulkano-frontend-router. Not for a Pinia store — see vulkano-frontend-store. Not for `.scss` styling (Grid/BEM) — see vulkano-frontend-css. Not for backend — see vulkano-backend-* skills.
 

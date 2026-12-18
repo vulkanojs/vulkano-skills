@@ -15,8 +15,6 @@ Forms never rely on native browser validation UI (`required`/`:invalid` styling,
 
 Any `<form>` add/edit in `frontend/` — contact forms, login, CRUD create/edit views, even a quick one-field form.
 
-MANDATORY: load this before writing or editing any `<form>`; never write form markup/logic from memory of a past form — conventions here may have moved.
-
 Not for component file layout — see vulkano-frontend-component.
 
 ## Required-field pattern
@@ -47,7 +45,7 @@ Canonical rule lives in vulkano-frontend-component § "Installed UI library is n
 
 ## Date fields
 
-`type="date"`'s native picker can't be restyled and varies by browser/OS. Check the design system page first per the rule above (the installed library's date-picker if already installed and documented there — e.g. a shadcn-vue `calendar`+`popover` combo or Element Plus's `<el-date-picker>`). If nothing exists yet: `type="date"` is acceptable for low-stakes internal forms and forms not yet carrying the redesign; a view already carrying the redesign should install a date-picker from whichever library this project uses instead — call out the install explicitly, and add it to the design system page.
+`type="date"`'s native picker can't be restyled and varies by browser/OS. Check the design system page first per the rule above (the installed library's date-picker if already installed and documented there — e.g. a shadcn-vue `calendar`+`popover` combo or Element Plus's `<el-date-picker>`). If nothing exists yet: `type="date"` is acceptable for low-stakes internal forms; elsewhere install a date-picker from whichever library this project uses — call out the install explicitly, and add it to the design system page.
 
 ## Microinteractions (required on every submit)
 
