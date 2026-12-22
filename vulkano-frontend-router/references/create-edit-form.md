@@ -1,6 +1,6 @@
 ### Create + Edit → one `Form.vue`, not `Create.vue`/`Edit.vue`
 
-Don't split create and edit into two separate views — they're the same form, branching only on whether `:id` is present in the route. One `Form.vue` (routed from both `/product/create` and `/product/edit/:id`) avoids duplicating the whole form markup/validation across two files:
+Don't split create and edit into two separate views — they're the same form, branching only on whether `:id` is present in the route. One `Form.vue` (routed from both `/products/create` and `/products/edit/:id`) avoids duplicating the whole form markup/validation across two files:
 
 ```js
 // Form.js
@@ -12,14 +12,14 @@ export default {
     const { $api } = getCurrentInstance().proxy || {};
     const route = useRoute();
     const router = useRouter();
-    const id = route.params.id; // undefined on /product/create
+    const id = route.params.id; // undefined on /products/create
     const form = ref({ name: '', price: 0 });
     const isSubmitting = ref(false);
     const error = ref('');
 
     async function getProduct(id) {
       try {
-        form.value = await $api.get(`/product/${id}`); // prefill for edit
+        form.value = await $api.get(`/products/${id}`); // prefill for edit
       } catch (err) {
         error.value = err.message;
       }
@@ -36,11 +36,11 @@ export default {
       error.value = '';
       try {
         if (id) {
-          await $api.put(`/product/${id}`, form.value);
+          await $api.put(`/products/${id}`, form.value);
         } else {
-          await $api.post('/product', form.value);
+          await $api.post('/products', form.value);
         }
-        router.push('/product/list');
+        router.push('/products/list');
       } catch (err) {
         error.value = err.message; // backend error.detail
       } finally {

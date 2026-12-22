@@ -3,7 +3,7 @@
 Every list (or any fetched view) renders loading, error, empty and data — never a blank area. `getAll` resolves to a page object: read `.items` (+ `page`, `totalPages`…); a bare array only when the request sent `?page=all`.
 
 ```js
-// views/Product/List.js
+// views/Products/List.js
 import { ref, onMounted, getCurrentInstance } from 'vue';
 
 export default {
@@ -17,7 +17,7 @@ export default {
       isLoading.value = true;
       error.value = '';
       try {
-        items.value = (await $api.get('/product')).items ?? []; // Api.js resolves {} when data is empty
+        items.value = (await $api.get('/products')).items ?? []; // Api.js resolves {} when data is empty
       } catch (err) {
         error.value = err.message; // Api.js: backend error.detail, status 0 = network
       } finally {
@@ -34,7 +34,7 @@ export default {
 
 <!-- prettier-ignore -->
 ```html
-<!-- views/Product/List.vue -->
+<!-- views/Products/List.vue -->
 <p v-if="isLoading" class="products__loading">Loading…</p>
 <div v-else-if="error" class="products__error" role="alert">
   {{ error }} <button type="button" @click="load">Retry</button>

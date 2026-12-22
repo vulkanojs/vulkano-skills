@@ -52,7 +52,7 @@ A module folder (`System/`) gets its own `_index.scss` aggregator importing its 
 
 Route path and view folder always mirror each other (kebab-case URL → PascalCase folder) — no code generates this, keep it by hand so a route is locatable without grepping.
 
-Exception — resource+action routes (`/product/list`, `/product/create`, `/product/edit/:id`): the resource is the folder, each action is its own named file (`Product/List.vue`, `Product/Form.vue`) instead of an `Index.vue` per action-folder. Create and edit share one `Form.vue` (branch on `:id` presence: `GET` to prefill + `PUT` when editing, `POST` when creating) rather than separate `Create.vue`/`Edit.vue` files. See vulkano-frontend-router § Resource + action routes.
+Exception — resource+action routes (`/products/list`, `/products/create`, `/products/edit/:id`): the resource is the folder, each action is its own named file (`Products/List.vue`, `Products/Form.vue`) instead of an `Index.vue` per action-folder. Create and edit share one `Form.vue` (branch on `:id` presence: `GET` to prefill + `PUT` when editing, `POST` when creating) rather than separate `Create.vue`/`Edit.vue` files. See vulkano-frontend-router § Resource + action routes.
 
 ## Component/view skeleton
 
@@ -68,7 +68,7 @@ export default {
 
     async function getData() {
       try {
-        products.value = (await $api.get('/product')).items ?? []; // getAll → page object
+        products.value = (await $api.get('/products')).items ?? []; // getAll → page object
       } catch (err) {
         console.error(err);
       }

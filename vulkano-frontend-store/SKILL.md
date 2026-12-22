@@ -40,7 +40,7 @@ export const useEventStore = defineStore('event', () => {
   const current = ref(null);
 
   async function fetch(id) {
-    current.value = await Api.get(`/event/${id}`);
+    current.value = await Api.get(`/events/${id}`);
   }
 
   return { current, fetch };
@@ -60,7 +60,7 @@ export const useProductStore = defineStore('product', () => {
     isLoading.value = true;
     error.value = '';
     try {
-      items.value = (await Api.get(`/product${params}`)).items ?? [];
+      items.value = (await Api.get(`/products${params}`)).items ?? [];
     } catch (err) {
       error.value = err.message;
     } finally {

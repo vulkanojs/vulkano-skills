@@ -55,19 +55,19 @@ const router = createRouter(createWebHistory('/admin'));
 
 Every non-root entrypoint needs that scope — see vulkano-frontend-entrypoint § Router base path for why omitting it breaks routing once served for real (not just in isolated dev testing).
 
-Route path and view folder mirror each other (kebab-case URL → PascalCase folder) — see vulkano-frontend-component for the full naming convention.
+Resource segments are plural (`/products`, `views/Products/`), same as the API; models and stores are singular (`Product`, `useProductStore`). Pages that are not a resource keep their natural name, never pluralized (`/home`, `/inicio`, `/login`, `/about`). Route path and view folder mirror each other (kebab-case URL → PascalCase folder) — see vulkano-frontend-component for the full naming convention.
 
-**Kebab-case means hyphen at every word boundary, not just lowercasing.** Split the PascalCase folder name at each word: `VatTypes` → `/vat-types`, not `/vattypes`. Same for multi-word resource/action segments (`ProductCategory` → `/product-category`). Applies to every route segment, including nested sections (`/config/vat-types`, not `/config/vattypes`).
+**Kebab-case means hyphen at every word boundary, not just lowercasing.** Split the PascalCase folder name at each word: `VatTypes` → `/vat-types`, not `/vattypes`. Same for multi-word resource/action segments (`ProductCategories` → `/product-categories`). Applies to every route segment, including nested sections (`/config/vat-types`, not `/config/vattypes`).
 
-The backend hyphenates the same way (`VatTypesController` → `/api/vat-types/…`), so frontend and API paths match one-to-one — see vulkano-backend-controller.
+The backend hyphenates the same way (`VatTypesController` → `/api/vat-types/…`), so frontend and API resource segments match — see vulkano-backend-controller.
 
 ### Resource + action routes — `domain.com/<resource>/<action>`
 
-When a route is a resource with multiple actions (`/product/list`, `/product/edit`), don't nest a new folder+`Index.vue` per action — that's a needless single-file subfolder per action. Instead the resource is the folder, and each action is its own named file inside it:
+When a route is a resource with multiple actions (`/products/list`, `/products/edit`), don't nest a new folder+`Index.vue` per action — that's a needless single-file subfolder per action. Instead the resource is the folder, and each action is its own named file inside it:
 
 ```
 views/
-  Product/
+  Products/
     _index.scss          # the folder's entry — imports the partials below
     List.vue / List.js / _list.scss
     Form.vue / Form.js / _form.scss
@@ -76,16 +76,16 @@ views/
 `_index.scss` stays the one file the parent aggregator imports; `_list.scss`/`_form.scss` are partials it pulls in (`@import './list';`) so no single stylesheet grows long.
 
 ```js
-{ path: '/product/list', component: () => import('./views/Product/List.vue') },
-{ path: '/product/create', component: () => import('./views/Product/Form.vue') },
-{ path: '/product/edit/:id', component: () => import('./views/Product/Form.vue') }
+{ path: '/products/list', component: () => import('./views/Products/List.vue') },
+{ path: '/products/create', component: () => import('./views/Products/Form.vue') },
+{ path: '/products/edit/:id', component: () => import('./views/Products/Form.vue') }
 ```
 
-This only replaces the leaf filename — it does not apply to plain single-segment or nested-section routes (`/users`, `/system/users`), which keep the existing `Index.vue`/`Index.js` leaf convention (see vulkano-frontend-component). Use resource+action naming specifically when a folder holds more than one action for the same resource — it's what makes `domain.com/product/edit` map straight to `views/Product/Form.vue` without grepping.
+This only replaces the leaf filename — it does not apply to plain single-segment or nested-section routes (`/users`, `/system/users`), which keep the existing `Index.vue`/`Index.js` leaf convention (see vulkano-frontend-component). Use resource+action naming specifically when a folder holds more than one action for the same resource — it's what makes `domain.com/products/edit` map straight to `views/Products/Form.vue` without grepping.
 
 ### Create + Edit → one `Form.vue`, not `Create.vue`/`Edit.vue`
 
-One `Form.vue` routed from both `/product/create` and `/product/edit/:id`, branching only on whether `:id` is present (`$api.put` vs `$api.post`).
+One `Form.vue` routed from both `/products/create` and `/products/edit/:id`, branching only on whether `:id` is present (`$api.put` vs `$api.post`).
 
 Read [references/create-edit-form.md](references/create-edit-form.md) when writing a create/edit view.
 
